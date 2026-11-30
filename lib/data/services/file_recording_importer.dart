@@ -32,6 +32,7 @@ class FileRecordingImporter implements RecordingImporter {
     'wav',
     'ogg',
     'opus',
+    'webm',
     'flac',
   ];
 

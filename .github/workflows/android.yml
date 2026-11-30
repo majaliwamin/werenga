@@ -20,7 +20,9 @@ jobs:
   apk:
     name: Analyze, test and package
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 322 MB of bundled audio makes packaging the slow part; the default 6 h is
+    # not needed, but 45 min was cutting it close on a cold Gradle cache.
+    timeout-minutes: 90
 
     steps:
       - name: Check out repository

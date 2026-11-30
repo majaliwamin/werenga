@@ -18,12 +18,10 @@ import 'preferences_controller.dart';
 /// navigates between screens.
 class PlaybackController extends ChangeNotifier {
   PlaybackController({
-    required RecordingStore store,
-    required PreferencesController preferences,
-    required LibraryController library,
-  }) : _store = store,
-       _preferences = preferences,
-       _library = library;
+    required this._store,
+    required this._preferences,
+    required this._library,
+  });
 
   final RecordingStore _store;
   final PreferencesController _preferences;

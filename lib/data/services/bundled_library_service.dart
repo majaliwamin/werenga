@@ -43,6 +43,7 @@ class BundledLibraryService {
     'wav',
     'ogg',
     'opus',
+    'webm',
     'flac',
   };
 

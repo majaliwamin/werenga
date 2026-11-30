@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Listening-test audio for tool/samples/index.html. The page is committed so the
+# measurements stay documented, but the clips are not redistributed: some of them
+# are excerpts from other publishers' apps.
+/tool/samples/*.mp3
+/tool/samples/*.m4a
+/tool/samples/*.webm

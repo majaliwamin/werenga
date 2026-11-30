@@ -20,8 +20,8 @@ class AppBootstrap {
     required this.importer,
     required this.bundledLibrary,
     this.startupNotice,
-    Future<void> Function()? onDispose,
-  }) : _onDispose = onDispose;
+    this._onDispose,
+  });
 
   final RecordingStore recordingStore;
   final PreferencesController preferences;

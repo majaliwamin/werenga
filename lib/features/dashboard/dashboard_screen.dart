@@ -138,7 +138,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                         ),
                         footnote:
-                            'MP3, M4A, AAC, WAV, OGG, OPUS and FLAC · stored '
+                            'MP3, M4A, AAC, WAV, OGG, OPUS, WEBM and FLAC · stored '
                             'privately on this device.',
                       )
                     else if (featured != null)

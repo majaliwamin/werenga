@@ -11,12 +11,14 @@
     background: #0b1f1a; color: #f4ecd8;
     font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  main { max-width: 760px; margin: 0 auto; }
+  main { max-width: 820px; margin: 0 auto; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; color: #e8c96a; font-weight: 600; }
-  p.lead { margin: 0 0 28px; color: #b9c6bd; }
+  h2 { font-size: 1.05rem; margin: 34px 0 10px; color: #cfe0d5; font-weight: 600; }
+  p.lead { margin: 0 0 8px; color: #b9c6bd; }
+  p.note { margin: 0 0 26px; color: #7f938a; font-size: .86rem; }
   .card {
     background: #10312a; border: 1px solid #1d4a3e; border-radius: 14px;
-    padding: 16px 18px; margin-bottom: 16px;
+    padding: 14px 18px 16px; margin-bottom: 14px;
   }
   .card.recommended { border-color: #e8c96a; }
   .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
@@ -26,54 +28,310 @@
     color: #0b1f1a; background: #e8c96a; border-radius: 999px;
     padding: 2px 9px; margin-left: 8px; vertical-align: 2px;
   }
-  .meta { color: #9fb3a7; font-size: .87rem; margin: 6px 0 12px; }
+  .meta { color: #9fb3a7; font-size: .87rem; margin: 6px 0 10px; }
   audio { width: 100%; }
-  footer { color: #7f938a; font-size: .82rem; margin-top: 28px; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; margin: 8px 0 0; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1d4a3e; }
+  th { color: #9fb3a7; font-weight: 500; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  footer { color: #7f938a; font-size: .82rem; margin-top: 30px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Audio quality comparison</h1>
   <p class="lead">
-    The same 3 minutes of Ar-Ra'd (recitation then Chichewa translation),
-    encoded at different settings. This is what the bundled library uses.
+    The same 3 minutes of Ar-Ra'd (recitation, then Chichewa translation),
+    encoded at every setting worth considering.
+  </p>
+  <p class="note">
+    Library figures are for all 36 recordings: 27.1 hours. APK adds roughly
+    15–25 MB of engine and code on top of the audio.
+  </p>
+
+  <h2>First: what the “under 100 MB” Quran apps actually contain</h2>
+
+  <p class="lead">
+    I downloaded two of them and measured every audio file inside.
+    <b>Al Sudais Full Quran Offline</b> is published under
+    <code>com.andromo.dev391844</code> — the same Andromo developer account as
+    <b>Maher al Muaiqly Full Quran</b>, the app you linked.
+    <b>Maher Quran Audio Full Offline</b> comes from the same builder.
+  </p>
+
+  <table>
+    <tr>
+      <th>Measured inside the APK</th>
+      <th class="num">Al Sudais</th>
+      <th class="num">Maher</th>
+    </tr>
+    <tr><td>APK size</td><td class="num">100.4 MB</td><td class="num">86.0 MB</td></tr>
+    <tr><td>Audio files</td><td class="num">116</td><td class="num">114</td></tr>
+    <tr><td>Playing time</td><td class="num">21.5 h</td><td class="num">22.6 h</td></tr>
+    <tr><td>Audio inside the APK</td><td class="num">91.0 MB</td><td class="num">82.0 MB</td></tr>
+    <tr><td>Codec</td><td class="num">MP3</td><td class="num">MP3</td></tr>
+    <tr><td>Bitrate</td><td class="num">8 kbps</td><td class="num">8 kbps</td></tr>
+    <tr><td>Sample rate</td><td class="num">8,000 Hz</td><td class="num">8,000 Hz</td></tr>
+    <tr><td>Files at 8 kbps</td><td class="num">87 of 116</td><td class="num">84 of 114</td></tr>
+    <tr><td>Content</td><td class="num">Arabic only</td><td class="num">Arabic only</td></tr>
+  </table>
+
+  <p class="note" style="margin-top:14px">
+    This is the whole trick, and it is not a codec: they pay <b>8 kbps at
+    8 kHz</b> — the lowest MPEG Layer III mode there is. 8 kHz sampling means
+    everything above 4 kHz is gone, so it sounds like a telephone call, not
+    like a recitation. Their own file list confirms it: the long surahs are
+    8 kbps, and only a handful of short ones were left at 16 or 32 kbps.
   </p>
 
   <div class="card">
-    <div class="row"><span class="name">Original MP3 · 128 kbps</span>
-      <span>2.9 MB / 3 min</span></div>
-    <div class="meta">The size the recordings had before conversion.</div>
-    <audio controls preload="none" src="original-128k.mp3"></audio>
+    <div class="row"><span class="name">This is what those apps sound like</span>
+      <span>8 kbps · 8 kHz · mono</span></div>
+    <div class="meta">120 s excerpt, copied byte-for-byte out of
+      <b>Al Sudais Full Quran Offline</b>, same Andromo developer account as
+      the app you linked.</div>
+    <audio controls preload="none" src="reference-sudais-8k.mp3"></audio>
   </div>
+
+  <div class="card">
+    <div class="row"><span class="name">and this one</span>
+      <span>8.1 kbps · 8 kHz · mono</span></div>
+    <div class="meta">120 s from <b>Maher Quran Audio Full Offline</b>
+      (86 MB, 22.6 h, all 114 files at 8 kHz).</div>
+    <audio controls preload="none" src="reference-maher-8k.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">Your recording at the same setting</span>
+      <span>8 kbps · 8 kHz · mono</span></div>
+    <div class="meta">Identical technique, applied to your Ar-Ra'd master:
+      whole library would be <b>97 MB</b>, and it sounds exactly as poor as
+      the two above.</div>
+    <audio controls preload="none" src="our-mp3-8k.mp3"></audio>
+  </div>
+
+  <h2>The codec you asked about: Opus</h2>
+
+  <div class="card">
+    <div class="row"><span class="name">Opus 8 kbps</span>
+      <span>200 KB / 3 min</span></div>
+    <div class="meta">8.9 kbps actual · whole library ≈ <b>108 MB</b> ·
+      APK ≈ 125 MB. This is how a 20-hour app fits in 80 MB.</div>
+    <audio controls preload="none" src="opus-8k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">Opus 10 kbps</span>
+      <span>245 KB / 3 min</span></div>
+    <div class="meta">10.9 kbps actual · whole library ≈ <b>133 MB</b> ·
+      APK ≈ 150 MB. A 20-hour library would be 98 MB here.</div>
+    <audio controls preload="none" src="opus-10k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">Opus 12 kbps</span>
+      <span>290 KB / 3 min</span></div>
+    <div class="meta">12.9 kbps actual · whole library ≈ <b>157 MB</b> ·
+      APK ≈ 175 MB.</div>
+    <audio controls preload="none" src="opus-12k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">Opus 16 kbps</span>
+      <span>380 KB / 3 min</span></div>
+    <div class="meta">16.9 kbps actual · whole library ≈ <b>206 MB</b> ·
+      APK ≈ 225 MB. Often the sweet spot for speech.</div>
+    <audio controls preload="none" src="opus-16k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">Opus 24 kbps</span>
+      <span>563 KB / 3 min</span></div>
+    <div class="meta">25 kbps actual · whole library ≈ <b>305 MB</b> ·
+      APK ≈ 325 MB.</div>
+    <audio controls preload="none" src="opus-24k.webm"></audio>
+  </div>
+
+  <h2>Can the echoing and the crumbling be cleaned off?</h2>
+
+  <p class="lead">
+    I measured your master first. It peaks at <b>+0.8 dBFS</b>, which means the
+    recording is already clipped at the top — that crunch is baked in and
+    low-bitrate encoding makes it worse. Between phrases the noise floor sits
+    at <b>−52 dB</b>, and the room reverb comes out at <b>RT60 ≈ 0.32 s</b>:
+    a normal room, not a fault, but audible on headphones.
+  </p>
+
+  <p class="note">
+    So the two complaints have different answers. <b>Crumbling</b> is mostly
+    the encoder running out of bits, and it responds well to preparation:
+    denoise, cut the empty band above 7 kHz, even out the dynamics, pull the
+    clipped peaks down. <b>Echo</b> is physical reverb in the original
+    recording — no filter removes it without hollowing out the recitation.
+    The denoiser does take 9 dB off the tail in the gaps, but it cannot
+    un-ring the room.
+  </p>
+
+  <div class="card">
+    <div class="row"><span class="name">A · Opus 12 kbps, no cleaning</span>
+      <span>157 MB library</span></div>
+    <div class="meta">What you would get today if you just re-encoded.
+      Noise and clipped peaks compete with the voice for bits.</div>
+    <audio controls preload="none" src="clean-00-raw-12k.webm"></audio>
+  </div>
+
+  <div class="card recommended">
+    <div class="row"><span class="name">B · Opus 12 kbps, cleaned<span class="tag">smoother</span></span>
+      <span>157 MB library</span></div>
+    <div class="meta">Denoise → high-pass 70 Hz → low-pass 7 kHz → soft
+      compression → −16 LUFS, −1.5 dBTP → Opus 12 kbps, 60 ms frames.
+      Same size as A, noticeably less grain.</div>
+    <audio controls preload="none" src="clean-02-rnnoise-12k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">C · Opus 12 kbps, cleaned, 20 ms frames</span>
+      <span>174 MB library</span></div>
+    <div class="meta">Identical to B but with short frames and VBR: crisper
+      consonants and less pre-echo smear, at 17 MB more. If the “echo” you
+      hear is a smeared attack rather than room reverb, this is the one that
+      fixes it.</div>
+    <audio controls preload="none" src="clean-06-rnnoise-12k-crisp.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">D · Opus 16 kbps, cleaned</span>
+      <span>206 MB library</span></div>
+    <div class="meta">The cleanup plus enough bits that most artifacts are
+      gone. This is the smallest version I would call comfortable on
+      headphones.</div>
+    <audio controls preload="none" src="clean-04-rnnoise-16k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">E · The cleaning alone, no Opus</span>
+      <span>MP3 128 kbps</span></div>
+    <div class="meta">Only the preparation, kept at high bitrate so you can
+      hear exactly what it does — and what it does not. Compare it with the
+      original at the bottom of this page.</div>
+    <audio controls preload="none" src="clean-05-rnnoise-128k.mp3"></audio>
+  </div>
+
+  <h2>E, done properly</h2>
+
+  <p class="lead">
+    If E sounds better than B, C and D to you, that is my fault and it is
+    fixable. D was not only a lower bitrate — it was also <b>my processing
+    squashing your recording</b>: I cut everything above 7 kHz, compressed at
+    ratio 2.5 with 6 dB of makeup gain, then asked the loudness normaliser to
+    hold it inside a narrow range. Add a denoiser working at 92 % strength and
+    you get a sound that is quiet and clean but lifeless, with a warble on
+    sustained vowels — which is exactly what “crumbling” sounds like.
+  </p>
+
+  <p class="note">
+    This chain keeps the recording intact instead: denoiser at <b>65 %</b>, a
+    de-esser instead of a hard treble cut, gentle 2:1 compression with no
+    makeup gain, and <b>two-pass</b> loudness to −16 LUFS that leaves the
+    dynamics of the recitation alone. Same three minutes, same source.
+  </p>
+
+  <div class="card recommended">
+    <div class="row"><span class="name">E′ · the gentler cleaning, no codec</span>
+      <span>MP3 160 kbps</span></div>
+    <div class="meta">Hear this against E and against the original. It should
+      sound closer to your recording, not further from it.</div>
+    <audio controls preload="none" src="e2-clean-160k.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">F1 · gentle cleaning, Opus 16 kbps</span>
+      <span>225 MB library · APK ≈ 245 MB</span></div>
+    <div class="meta">96 KB more than D for a library 19 MB larger — the same
+      size class, without the squash.</div>
+    <audio controls preload="none" src="h-gentle-16k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">F2 · gentle cleaning, Opus 20 kbps</span>
+      <span>274 MB library · APK ≈ 295 MB</span></div>
+    <div class="meta">The point where the codec stops adding a texture of its
+      own and you mostly hear the recording.</div>
+    <audio controls preload="none" src="h-gentle-20k.webm"></audio>
+  </div>
+
+  <div class="card recommended">
+    <div class="row"><span class="name">F3 · gentle cleaning, Opus 24 kbps<span class="tag">chosen</span></span>
+      <span>322 MB library · APK ≈ 340 MB</span></div>
+    <div class="meta">Closest to E you can get while staying a normal-sized
+      app. This is the one being encoded for the build.</div>
+    <audio controls preload="none" src="h-gentle-24k.webm"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><span class="name">F4 · gentle cleaning, Opus 32 kbps</span>
+      <span>420 MB library · APK ≈ 440 MB</span></div>
+    <div class="meta">Practically indistinguishable from E′ on a phone
+      speaker, and 440 MB is a heavy download.</div>
+    <audio controls preload="none" src="h-gentle-32k.webm"></audio>
+  </div>
+
+  <h2>What the app ships today</h2>
 
   <div class="card recommended">
     <div class="row"><span class="name">AAC 64 kbps<span class="tag">in use</span></span>
       <span>1.5 MB / 3 min</span></div>
-    <div class="meta">Half the size, indistinguishable from the original for speech.
-      All 36 recordings: 793 MB.</div>
+    <div class="meta">Whole library 793 MB, APK ≈ 810 MB. Indistinguishable
+      from the original.</div>
     <audio controls preload="none" src="aac-64k.m4a"></audio>
   </div>
 
   <div class="card">
     <div class="row"><span class="name">AAC 48 kbps</span>
       <span>1.1 MB / 3 min</span></div>
-    <div class="meta">The alternative: 60% smaller, slightly duller consonants.
-      All 36 recordings: about 600 MB.</div>
+    <div class="meta">Whole library ≈ 600 MB.</div>
     <audio controls preload="none" src="aac-48k.m4a"></audio>
   </div>
 
   <div class="card">
     <div class="row"><span class="name">AAC 40 kbps</span>
       <span>0.9 MB / 3 min</span></div>
-    <div class="meta">Smallest. Fine on a phone speaker, noticeably duller on
-      headphones. All 36 recordings: about 500 MB.</div>
+    <div class="meta">Whole library ≈ 487 MB.</div>
     <audio controls preload="none" src="aac-40k.m4a"></audio>
   </div>
 
+  <h2>The original</h2>
+
+  <div class="card">
+    <div class="row"><span class="name">MP3 128 kbps</span>
+      <span>2.9 MB / 3 min</span></div>
+    <div class="meta">What your files were before conversion.</div>
+    <audio controls preload="none" src="original-128k.mp3"></audio>
+  </div>
+
+  <h2>Sizes at a glance</h2>
+  <table>
+    <tr><th>Setting</th><th class="num">3 min</th><th class="num">27.1 h</th><th class="num">+ APK</th></tr>
+    <tr><td>Opus 8 kbps</td><td class="num">200 KB</td><td class="num">108 MB</td><td class="num">≈125 MB</td></tr>
+    <tr><td>Opus 10 kbps</td><td class="num">245 KB</td><td class="num">133 MB</td><td class="num">≈150 MB</td></tr>
+    <tr><td>Opus 12 kbps</td><td class="num">290 KB</td><td class="num">157 MB</td><td class="num">≈175 MB</td></tr>
+    <tr><td>Opus 16 kbps</td><td class="num">380 KB</td><td class="num">206 MB</td><td class="num">≈225 MB</td></tr>
+    <tr><td>Opus 24 kbps</td><td class="num">563 KB</td><td class="num">305 MB</td><td class="num">≈325 MB</td></tr>
+    <tr><td>F1 gentle cleaning, Opus 16</td><td class="num">416 KB</td><td class="num">225 MB</td><td class="num">≈245 MB</td></tr>
+    <tr><td>F2 gentle cleaning, Opus 20</td><td class="num">506 KB</td><td class="num">274 MB</td><td class="num">≈295 MB</td></tr>
+    <tr><td>F3 gentle cleaning, Opus 24</td><td class="num">596 KB</td><td class="num">322 MB</td><td class="num">≈340 MB</td></tr>
+    <tr><td>F4 gentle cleaning, Opus 32</td><td class="num">776 KB</td><td class="num">420 MB</td><td class="num">≈440 MB</td></tr>
+    <tr><td>AAC 40 kbps</td><td class="num">942 KB</td><td class="num">487 MB</td><td class="num">≈510 MB</td></tr>
+    <tr><td>AAC 48 kbps</td><td class="num">1.1 MB</td><td class="num">600 MB</td><td class="num">≈620 MB</td></tr>
+    <tr><td>AAC 64 kbps (now)</td><td class="num">1.5 MB</td><td class="num">793 MB</td><td class="num">≈810 MB</td></tr>
+    <tr><td>MP3 8 kbps / 8 kHz — what the &lt;100 MB apps ship</td><td class="num">180 KB</td><td class="num">97 MB</td><td class="num">≈115 MB</td></tr>
+    <tr><td>MP3 128 kbps (original)</td><td class="num">2.9 MB</td><td class="num">1.55 GB</td><td class="num">—</td></tr>
+  </table>
+
   <footer>
-    AAC plays on every Android version the app supports (7.0 and newer) and in
-    Chrome. Ogg Opus would be smaller still, but needs Android 10+ unless the
-    player bundles its own decoder, so it is not used.
+    Opus is decoded by Android since 5.0 in WebM/Matroska containers; the app
+    targets Android 7.0 and newer, so WebM plays. The Ogg container is the one
+    that needs Android 10, and it is not used here.
   </footer>
 </main>
 </body>

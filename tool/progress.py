@@ -54,7 +54,8 @@ targets = [t for t in targets if not t.get("folder") and t["title"].lower().ends
 unique_targets = {key_for(t["title"]) for t in targets}
 
 bundled = sorted(f for f in os.listdir(AUDIO)
-                 if f.lower().endswith((".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac")))
+                 if f.lower().endswith((".mp3", ".m4a", ".aac", ".ogg", ".opus",
+                                        ".webm", ".flac")))
 # What is in the app decides progress: a file may have arrived through another
 # path (Al-Kahf did), so counting only this download run would understate it.
 done_keys = {key_for(f) for f in bundled}

@@ -2,9 +2,26 @@
 
 Put the audio files you want to ship inside the app in this folder, then rebuild.
 
-Supported extensions: `mp3`, `m4a`, `aac`, `wav`, `ogg`, `opus`, `flac`.
-`.m4a` (AAC) is recommended: it is roughly 60% smaller than the original
-128 kbps mono MP3s and plays on every Android version the app supports.
+Supported extensions: `mp3`, `m4a`, `aac`, `wav`, `ogg`, `opus`, `webm`, `flac`.
+The bundled library ships as **Opus in a WebM container** (`.webm`), mono at
+24 kbps: 36 recordings, 27.1 hours, 322 MB. The masters are the original
+128 kbps MP3s; every file in this folder was re-encoded from those, not from a
+previous lossy copy, so there is only one generation of loss.
+
+Opus decoding has been part of Android since 5.0 and WebM is a standard Android
+container, so the app still runs on every version it supports. Do not ship
+`.ogg` Opus: the Ogg container needs Android 10, WebM does not.
+
+The chain used for these 36 files (see `tool/encode_audio.md`):
+
+```
+highpass 60 Hz -> RNNoise 0.65 -> de-esser -> 2:1 compressor
+  -> one measured gain to -18 LUFS plus a true-peak limiter
+  -> Opus 24 kbps CBR, 20 ms frames, 24 kHz
+```
+
+`.m4a` (AAC) is still supported if you add your own files: it plays everywhere
+and is roughly 60% smaller than a 128 kbps mono MP3.
 
 ```powershell
 # shrink the bundled audio in place (verifies length, then removes the MP3)

@@ -166,9 +166,12 @@ duration, records a SHA-256 hash, and adds the recording to the library. The
 original file on your device is left untouched. Removing an imported recording
 from Werenga deletes only Werenga's copy.
 
-Supported extensions: **MP3, M4A, AAC, WAV, OGG, OPUS, FLAC**. M4A (AAC) is the
-recommended format: it plays on every Android version the app supports and is
-about 60% smaller than the equivalent mono MP3 for speech.
+Supported extensions: **MP3, M4A, AAC, WAV, OGG, OPUS, WEBM, FLAC**. The bundled
+library ships as Opus in WebM at 24 kbps (322 MB for 27.1 hours); see
+[`tool/encode_audio.md`](tool/encode_audio.md) for the exact chain. For files you
+add yourself, M4A (AAC) is the safest choice: it plays on every Android version
+the app supports and is about 60% smaller than the equivalent mono MP3 for
+speech.
 
 To shrink files that are already bundled, convert them in place:
 
@@ -229,8 +232,8 @@ Example `assets/audio/recordings.json`:
 - `title`, `surahName`, `surahNumber`, `verseRange` and `durationMs` are all
   optional. Missing durations are learned when the recording is played.
 - An object form is also accepted: `{ "recordings": [ ... ] }`.
-- Bundled files increase APK size. Prefer mono AAC (`.m4a`) at 48–64 kbps and
-  keep the collection intentional.
+- Bundled files increase APK size. Prefer mono Opus (`.webm`) at 24–32 kbps, or
+  mono AAC (`.m4a`) at 48–64 kbps, and keep the collection intentional.
 - Do not include Quranic Arabic text unless you have a verified source; the app
   is deliberately audio-first and does not ship scripture text or calligraphy.
 
@@ -337,8 +340,8 @@ entry and import the file again.
 
 **A file cannot be imported or played** — confirm the extension is supported
 and that the file plays in another Android app. Some nominally supported
-containers use codecs Android cannot decode. Re-encode to mono AAC (`.m4a`) or
-MP3 if necessary.
+containers use codecs Android cannot decode. Re-encode to mono Opus (`.webm`),
+AAC (`.m4a`) or MP3 if necessary.
 
 **The file picker does not open** — update the app and Android System WebView /
 Files app, then try again. On Android 13+, the system picker does not require

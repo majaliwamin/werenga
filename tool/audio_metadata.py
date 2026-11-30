@@ -180,7 +180,7 @@ def match(title):
     return best[1], best[2], (f"Juz {int(juz.group(1))}" if juz else None)
 
 
-AUDIO_EXTENSIONS = (".mp3", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".wav")
+AUDIO_EXTENSIONS = (".mp3", ".m4a", ".aac", ".ogg", ".opus", ".webm", ".flac", ".wav")
 
 
 def main():
