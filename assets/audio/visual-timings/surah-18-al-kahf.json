@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "surahNumber": 18,
+  "recordingPath": "assets/audio/surah-kahf-full.m4a",
+  "recordingSections": ["arabic", "chichewa"],
+  "reviewStatus": "unverified",
+  "timingSource": null,
+  "reviewedBy": null,
+  "sections": {
+    "arabic": [],
+    "chichewa": []
+  },
+  "notes": "No timings are supplied. Populate only after inspecting this exact bundled recording and manually reviewing alignment. Each interval uses absolute milliseconds from the start of the file. Do not assume that Arabic and Chichewa Ayah durations are identical."
+}
