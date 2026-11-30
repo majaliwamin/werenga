@@ -10,6 +10,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/widgets/ornaments.dart';
 import '../../state/playback_controller.dart';
+import 'widgets/chichewa_context_visual.dart';
 
 Future<void> openPlayer(BuildContext context) {
   final playback = context.read<PlaybackController>();
@@ -143,6 +144,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                         child: Column(
                           children: [
                             const SizedBox(height: 6),
+                            ChichewaContextVisual(title: recording.title),
                             RecordingCoverArt(
                               seed: recording.title,
                               size: artworkSize,
