@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "surahNumber": 18,
+  "recordingPath": "user-provided-reference: SURAH KAHF FULL (2).mp3",
+  "recordingDurationMs": 3366042,
+  "recordingSections": [
+    "arabic",
+    "chichewa"
+  ],
+  "reviewStatus": "unverified",
+  "timingSource": "user-uploaded MP3; audio content not yet transcribed or aligned",
+  "reviewedBy": null,
+  "sections": {
+    "arabic": [],
+    "chichewa": []
+  },
+  "notes": "Reference file is the MP3 uploaded in the conversation on 2026-12-01. No Ayah boundaries are inferred. Populate intervals only after actual speech recognition/alignment and manual review. Timings are absolute milliseconds from file start. This reference file is not currently a bundled Werenga asset."
+}
