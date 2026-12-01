@@ -672,57 +672,253 @@ class _PlaybackErrorNotice extends StatelessWidget {
   }
 }
 
-/// Lightweight placeholder panel for Al-Kahf's verse-driven visual layer.
-/// Actual scenes remain gated until reviewed verse timing data is available.
+/// Playback-reactive opening scene for Al-Kahf.
+///
+/// Motion is derived from the shared player's actual position. This is an
+/// animated visual preview, not an Ayah-boundary claim: per-Ayah scene changes
+/// remain disabled until reviewed Arabic and Chichewa timing data is available.
 class _AlKahfVisualisationFoundation extends StatelessWidget {
   const _AlKahfVisualisationFoundation();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.045),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.09)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Icon(Icons.landscape_outlined, color: AppColors.gold.withValues(alpha: 0.9), size: 18),
-            const SizedBox(width: 9),
-            const Text('AYAH VISUAL STORY', style: TextStyle(color: AppColors.ivory, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.4)),
-          ]),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: SizedBox(height: 92, width: double.infinity,
-              child: CustomPaint(painter: _QuietLandscapePainter()),
-            ),
+    final playback = context.watch<PlaybackController>();
+    return StreamBuilder<Duration>(
+      stream: playback.positionStream,
+      initialData: playback.position,
+      builder: (context, snapshot) {
+        final position = snapshot.data ?? Duration.zero;
+        final seconds = position.inMilliseconds / 1000.0;
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0A211C).withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF020B08).withValues(alpha: 0.24),
+                blurRadius: 22,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
-          const SizedBox(height: 11),
-          Text('Al-Kahf · first eight Ayahs', style: TextStyle(color: AppColors.ivory.withValues(alpha: 0.85), fontSize: 12, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 4),
-          Text('Scenes will activate only after the recording and Ayah timings are reviewed. No verse is guessed from playback position.', style: TextStyle(color: AppColors.ivory.withValues(alpha: 0.5), fontSize: 10.5, height: 1.45)),
-        ],
-      ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.auto_awesome, color: Color(0xFFE5D6A5), size: 17),
+                  const SizedBox(width: 8),
+                  const Expanded(
+                    child: Text(
+                      'AL-KAHF · VISUAL SCENE',
+                      style: TextStyle(
+                        color: Color(0xFFF4EEDC),
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    playback.isPlaying ? 'PLAYING' : 'PAUSED',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.55),
+                      fontSize: 8,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(15),
+                child: AspectRatio(
+                  aspectRatio: 1.72,
+                  child: CustomPaint(
+                    painter: _AlKahfOpeningScenePainter(
+                      seconds: seconds,
+                      isPlaying: playback.isPlaying,
+                    ),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 11),
+              const Text(
+                'Scene 01 · Dawn and the straight path',
+                style: TextStyle(
+                  color: Color(0xFFF4EEDC),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'The opening visual is driven by the recording position. '
+                'Ayah-specific scene transitions will be enabled after the '
+                'Arabic and Chichewa boundaries are verified.',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.58),
+                  fontSize: 10,
+                  height: 1.45,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
 
-class _QuietLandscapePainter extends CustomPainter {
+/// A layered dawn environment with slow cloud drift, changing sun glow,
+/// moving mist and a subtle light path. The same audio position always
+/// reconstructs the same frame, so seeking does not reset the scene.
+class _AlKahfOpeningScenePainter extends CustomPainter {
+  const _AlKahfOpeningScenePainter({
+    required this.seconds,
+    required this.isPlaying,
+  });
+
+  final double seconds;
+  final bool isPlaying;
+
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    canvas.drawRect(rect, Paint()..shader = const LinearGradient(colors: [Color(0xFF284B48), Color(0xFF172E2B), Color(0xFF101D1B)], begin: Alignment.topCenter, end: Alignment.bottomCenter).createShader(rect));
-    final hill = Path()..moveTo(0, size.height * .72)..quadraticBezierTo(size.width * .25, size.height * .32, size.width * .52, size.height * .67)..quadraticBezierTo(size.width * .76, size.height * .44, size.width, size.height * .7)..lineTo(size.width, size.height)..lineTo(0, size.height)..close();
-    canvas.drawPath(hill, Paint()..color = const Color(0xFF203B35));
-    final foreground = Path()..moveTo(0, size.height * .86)..quadraticBezierTo(size.width * .38, size.height * .61, size.width * .67, size.height * .86)..lineTo(size.width, size.height * .78)..lineTo(size.width, size.height)..lineTo(0, size.height)..close();
-    canvas.drawPath(foreground, Paint()..color = const Color(0xFF122722));
-  canvas.drawCircle(Offset(size.width * .78, size.height * .23), 12, Paint()..color = const Color(0x66D7D2B3));
+    final phase = seconds * (isPlaying ? 0.12 : 0.0);
+    final width = size.width;
+    final height = size.height;
+
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF172D3B),
+            Color(0xFF526B70),
+            Color(0xFFD0A77A),
+            Color(0xFF273B35),
+          ],
+          stops: [0, 0.42, 0.72, 1],
+        ).createShader(rect),
+    );
+
+    // Dawn glow and sun.
+    final sunCenter = Offset(width * 0.72, height * 0.43);
+    canvas.drawCircle(
+      sunCenter,
+      height * 0.30,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            const Color(0xFFFFDDAA).withValues(alpha: 0.30),
+            const Color(0xFFFFDDAA).withValues(alpha: 0.0),
+          ],
+        ).createShader(Rect.fromCircle(center: sunCenter, radius: height * 0.30)),
+    );
+    canvas.drawCircle(
+      sunCenter,
+      height * 0.075,
+      Paint()..color = const Color(0xFFF5D9A6).withValues(alpha: 0.92),
+    );
+
+    // Distant ridges.
+    _drawRidge(canvas, size, 0.61, 0.13, const Color(0xFF66746B));
+    _drawRidge(canvas, size, 0.70, 0.10, const Color(0xFF394F45));
+    _drawRidge(canvas, size, 0.79, 0.07, const Color(0xFF263D34));
+
+    // Low mist bands drift according to the actual playback position.
+    for (var i = 0; i < 3; i++) {
+      final y = height * (0.66 + i * 0.055);
+      final drift = ((phase * (i.isEven ? 1 : -1) + i * 0.37) % 1.4) - 0.2;
+      final mist = Paint()
+        ..color = const Color(0xFFD9D6C2).withValues(alpha: 0.075 - i * 0.012)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9);
+      canvas.drawOval(
+        Rect.fromLTWH(width * drift, y, width * 0.62, height * 0.055),
+        mist,
+      );
+    }
+
+    // A pale path leads from the foreground toward the bright horizon.
+    final path = Path()
+      ..moveTo(width * 0.39, height)
+      ..quadraticBezierTo(width * 0.48, height * 0.80, width * 0.59, height * 0.70)
+      ..quadraticBezierTo(width * 0.66, height * 0.64, width * 0.69, height * 0.61)
+      ..lineTo(width * 0.74, height * 0.61)
+      ..quadraticBezierTo(width * 0.70, height * 0.73, width * 0.63, height)
+      ..close();
+    canvas.drawPath(path, Paint()..color = const Color(0xFFC8B18D).withValues(alpha: 0.62));
+
+    // Foreground earth.
+    final ground = Path()
+      ..moveTo(0, height * 0.82)
+      ..quadraticBezierTo(width * 0.26, height * 0.73, width * 0.48, height * 0.86)
+      ..quadraticBezierTo(width * 0.76, height * 0.77, width, height * 0.84)
+      ..lineTo(width, height)
+      ..lineTo(0, height)
+      ..close();
+    canvas.drawPath(ground, Paint()..color = const Color(0xFF172B25));
+
+    // Sparse grasses sway gently; no figures or sacred-person depictions.
+    final grassPaint = Paint()
+      ..color = const Color(0xFF8A9870).withValues(alpha: 0.72)
+      ..strokeWidth = 1.15
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 34; i++) {
+      final x = width * (i / 34);
+      final baseY = height * (0.88 + (i % 4) * 0.025);
+      final sway = math.sin(phase * 1.8 + i * 0.8) * height * 0.018;
+      canvas.drawLine(
+        Offset(x, baseY),
+        Offset(x + sway, baseY - height * (0.035 + (i % 3) * 0.012)),
+        grassPaint,
+      );
+    }
+
+    // Soft edge shading gives the scene depth on the dark player surface.
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.15),
+          radius: 1.15,
+          colors: [
+            Colors.transparent,
+            const Color(0xFF06130F).withValues(alpha: 0.48),
+          ],
+          stops: const [0.48, 1],
+        ).createShader(rect),
+    );
   }
+
+  void _drawRidge(
+    Canvas canvas,
+    Size size,
+    double baseline,
+    double amplitude,
+    Color color,
+  ) {
+    final w = size.width;
+    final h = size.height;
+    final ridge = Path()
+      ..moveTo(0, h * baseline)
+      ..quadraticBezierTo(w * 0.18, h * (baseline - amplitude), w * 0.37, h * baseline)
+      ..quadraticBezierTo(w * 0.63, h * (baseline - amplitude * 1.35), w, h * (baseline - 0.015))
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(ridge, Paint()..color = color);
+  }
+
   @override
-  bool shouldRepaint(covariant _QuietLandscapePainter oldDelegate) => false;
+  bool shouldRepaint(covariant _AlKahfOpeningScenePainter oldDelegate) =>
+      oldDelegate.seconds != seconds || oldDelegate.isPlaying != isPlaying;
 }
