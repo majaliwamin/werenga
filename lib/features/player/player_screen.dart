@@ -671,7 +671,7 @@ class _PlaybackErrorNotice extends StatelessWidget {
     );
   }
 }
-\n
+
 /// Lightweight placeholder panel for Al-Kahf's verse-driven visual layer.
 /// Actual scenes remain gated until reviewed verse timing data is available.
 class _AlKahfVisualisationFoundation extends StatelessWidget {
@@ -721,7 +721,7 @@ class _QuietLandscapePainter extends CustomPainter {
     canvas.drawPath(hill, Paint()..color = const Color(0xFF203B35));
     final foreground = Path()..moveTo(0, size.height * .86)..quadraticBezierTo(size.width * .38, size.height * .61, size.width * .67, size.height * .86)..lineTo(size.width, size.height * .78)..lineTo(size.width, size.height)..lineTo(0, size.height)..close();
     canvas.drawPath(foreground, Paint()..color = const Color(0xFF122722));
-    canvas.drawCircle(Offset(size.width * .78, size.height * .23), 12, Paint()..color = const Color(0x66D7D2B3]);
+  canvas.drawCircle(Offset(size.width * .78, size.height * .23), 12, Paint()..color = const Color(0x66D7D2B3));
   }
   @override
   bool shouldRepaint(covariant _QuietLandscapePainter oldDelegate) => false;
