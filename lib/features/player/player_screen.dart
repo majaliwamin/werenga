@@ -150,6 +150,9 @@ class _PlayerScreenState extends State<PlayerScreen> {
                               large: true,
                               glow: true,
                             ),
+                            const SizedBox(height: 18),
+                            if (recording.title.toLowerCase().contains('kahf'))
+                              const _AlKahfVisualisationFoundation(),
                             const SizedBox(height: 28),
                             Text(
                               recording.title,
@@ -667,4 +670,59 @@ class _PlaybackErrorNotice extends StatelessWidget {
       ),
     );
   }
+}
+\n
+/// Lightweight placeholder panel for Al-Kahf's verse-driven visual layer.
+/// Actual scenes remain gated until reviewed verse timing data is available.
+class _AlKahfVisualisationFoundation extends StatelessWidget {
+  const _AlKahfVisualisationFoundation();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.045),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.09)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Icon(Icons.landscape_outlined, color: AppColors.gold.withValues(alpha: 0.9), size: 18),
+            const SizedBox(width: 9),
+            const Text('AYAH VISUAL STORY', style: TextStyle(color: AppColors.ivory, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.4)),
+          ]),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: SizedBox(height: 92, width: double.infinity,
+              child: CustomPaint(painter: _QuietLandscapePainter()),
+            ),
+          ),
+          const SizedBox(height: 11),
+          Text('Al-Kahf · first eight Ayahs', style: TextStyle(color: AppColors.ivory.withValues(alpha: 0.85), fontSize: 12, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 4),
+          Text('Scenes will activate only after the recording and Ayah timings are reviewed. No verse is guessed from playback position.', style: TextStyle(color: AppColors.ivory.withValues(alpha: 0.5), fontSize: 10.5, height: 1.45)),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuietLandscapePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.drawRect(rect, Paint()..shader = const LinearGradient(colors: [Color(0xFF284B48), Color(0xFF172E2B), Color(0xFF101D1B)], begin: Alignment.topCenter, end: Alignment.bottomCenter).createShader(rect));
+    final hill = Path()..moveTo(0, size.height * .72)..quadraticBezierTo(size.width * .25, size.height * .32, size.width * .52, size.height * .67)..quadraticBezierTo(size.width * .76, size.height * .44, size.width, size.height * .7)..lineTo(size.width, size.height)..lineTo(0, size.height)..close();
+    canvas.drawPath(hill, Paint()..color = const Color(0xFF203B35));
+    final foreground = Path()..moveTo(0, size.height * .86)..quadraticBezierTo(size.width * .38, size.height * .61, size.width * .67, size.height * .86)..lineTo(size.width, size.height * .78)..lineTo(size.width, size.height)..lineTo(0, size.height)..close();
+    canvas.drawPath(foreground, Paint()..color = const Color(0xFF122722));
+    canvas.drawCircle(Offset(size.width * .78, size.height * .23), 12, Paint()..color = const Color(0x66D7D2B3]);
+  }
+  @override
+  bool shouldRepaint(covariant _QuietLandscapePainter oldDelegate) => false;
 }
